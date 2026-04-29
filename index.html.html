@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora de Climatização Evaporativa | Franca Prime Climatizadores</title>
+
+<meta name="description" content="Use a calculadora gratuita da Franca Prime para dimensionar climatização evaporativa em galpões e ambientes industriais.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b6fa4">
+
+<style>
+
+:root{
+--azul-escuro:#0b6fa4;
+--azul-medio:#1b8ec2;
+--azul-claro:#22b3c7;
+--cinza:#f5f8ff;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+background:var(--cinza);
+color:#1f2d3d;
+}
+
+header{
+background:linear-gradient(135deg,#000000,#1f2d3d);
+color:white;
+text-align:center;
+padding:90px 20px;
+}
+
+header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.logo{
+max-width:420px;
+width:90%;
+margin-bottom:20px;
+}
+
+.autoridade{
+max-width:800px;
+margin:auto;
+font-size:18px;
+opacity:0.9;
+}
+
+.intro{
+text-align:center;
+max-width:800px;
+margin:40px auto;
+font-size:20px;
+}
+
+.calculator{
+max-width:700px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+input, select{
+width:100%;
+padding:14px;
+margin-top:8px;
+margin-bottom:20px;
+border-radius:6px;
+border:1px solid #ddd;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:18px;
+background:var(--azul-escuro);
+color:white;
+border:none;
+border-radius:8px;
+font-size:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.resultado{
+max-width:900px;
+margin:40px auto;
+display:none;
+padding-top:20px;
+border-top:2px solid #eaeaea;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+border:1px solid #e5e5e5;
+}
+
+.card p{
+font-size:14px;
+opacity:0.8;
+}
+
+.card h3{
+font-size:26px;
+margin-top:8px;
+font-weight:bold;
+}
+
+.card-equipamento{
+background:linear-gradient(135deg,#22b3c7,#1b8ec2);
+color:white;
+transform:scale(1.05);
+}
+
+#equipamento{
+font-size:54px;
+font-weight:bold;
+}
+
+.btn-whatsapp{
+display:block;
+text-align:center;
+margin-top:30px;
+padding:20px;
+background:#25D366;
+color:white;
+border-radius:8px;
+font-weight:bold;
+text-decoration:none;
+font-size:20px;
+}
+
+.btn-especialista{
+display:block;
+text-align:center;
+margin-top:15px;
+padding:20px;
+background:#0b6fa4;
+color:white;
+border-radius:8px;
+font-weight:bold;
+text-decoration:none;
+font-size:20px;
+}
+
+.help-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:18px;
+height:18px;
+margin-left:6px;
+border-radius:50%;
+background:#d9d9d9;
+color:#333;
+font-size:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.help-box{
+display:none;
+background:#f5f7fb;
+border:1px solid #e0e5ef;
+padding:8px 10px;
+border-radius:6px;
+font-size:13px;
+margin-top:6px;
+line-height:1.4;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<img src="logo-franca-prime.png" class="logo">
+
+<h1>Calculadora de Climatização Evaporativa</h1>
+
+<p class="autoridade">
+Dimensionamento baseado em parâmetros técnicos de renovação de ar utilizados em climatização evaporativa industrial.
+</p>
+
+</header>
+
+<div class="intro">
+Calcule em poucos segundos qual climatizador seu ambiente precisa e receba um orçamento.
+</div>
+
+<section class="calculator">
+
+<h2>Cidade do projeto</h2>
+
+<select id="cidade">
+<option value="" selected>Selecione sua cidade</option>
+<option>Franca</option>
+<option>Batatais</option>
+<option>Restinga</option>
+<option>Ribeirão Corrente</option>
+<option>Patrocínio Paulista</option>
+<option>Itirapuã</option>
+<option>Jeriquara</option>
+<option>Cristais Paulista</option>
+<option>Pedregulho</option>
+<option>Ribeirão Preto</option>
+<option>Sertãozinho</option>
+<option>Cravinhos</option>
+<option>Jardinópolis</option>
+<option>Brodowski</option>
+<option>Pontal</option>
+<option>Passos</option>
+<option>São Sebastião do Paraíso</option>
+<option>Guaxupé</option>
+<option>Monte Santo de Minas</option>
+<option>Alfenas</option>
+<option>Muzambinho</option>
+<option>Nova Resende</option>
+<option>Cássia</option>
+<option>Itaú de Minas</option>
+<option>Outro</option>
+</select>
+
+<h2>Tipo de ambiente</h2>
+
+<select id="ambiente">
+<option value="" selected>Selecione o tipo de ambiente</option>
+<option value="60">Logística e armazenagem</option>
+<option value="60">Comércio</option>
+<option value="60">Educação</option>
+<option value="60">Eventos</option>
+<option value="60">Igrejas</option>
+<option value="60">Agropecuária</option>
+<option value="80">Indústria</option>
+<option value="80">Automotivo</option>
+<option value="80">Academias e esporte</option>
+<option value="80">Alimentação</option>
+<option value="80">Construção e marcenaria</option>
+<option value="80">Pequenas indústrias</option>
+<option value="100">Fundição</option>
+<option value="100">Soldagem pesada</option>
+<option value="100">Fornos industriais</option>
+<option value="100">Cozinhas industriais grandes</option>
+</select>
+
+<h2>Dimensões do ambiente</h2>
+
+<input type="number" id="comprimento" placeholder="Comprimento (m)">
+<input type="number" id="largura" placeholder="Largura (m)">
+<input type="number" id="altura" placeholder="Altura (m)">
+
+<button id="calcular">Calcular Dimensionamento</button>
+
+</section>
+
+<section id="resultado" class="resultado">
+
+<h2 style="text-align:center">Resultado do Dimensionamento</h2>
+
+<div class="grid">
+
+<div class="card">
+<p>🔄 Trocas de ar utilizadas <span class="help-icon" onclick="toggleHelp('help-trocas')">?</span></p>
+<div id="help-trocas" class="help-box">
+Número de vezes que o ar do ambiente é renovado por hora.
+</div>
+<h3 id="trocas"></h3>
+</div>
+
+<div class="card">
+<p>📐 Área do ambiente <span class="help-icon" onclick="toggleHelp('help-area')">?</span></p>
+<div id="help-area" class="help-box">
+Área = comprimento × largura.
+</div>
+<h3 id="area"></h3>
+</div>
+
+<div class="card">
+<p>📦 Volume do ambiente <span class="help-icon" onclick="toggleHelp('help-volume')">?</span></p>
+<div id="help-volume" class="help-box">
+Volume = comprimento × largura × altura.
+</div>
+<h3 id="volume"></h3>
+</div>
+
+<div class="card">
+<p>🌬️ Vazão necessária <span class="help-icon" onclick="toggleHelp('help-vazao')">?</span></p>
+<div id="help-vazao" class="help-box">
+Volume do ambiente × trocas de ar por hora.
+</div>
+<h3 id="vazao"></h3>
+</div>
+
+<div class="card card-equipamento">
+<p>🧊 Climatizador ideal</p>
+<h3 id="equipamento"></h3>
+</div>
+
+<div class="card">
+<p>🔢 Quantidade necessária <span class="help-icon" onclick="toggleHelp('help-quantidade')">?</span></p>
+<div id="help-quantidade" class="help-box">
+Quantidade de climatizadores necessários para atingir a vazão recomendada.
+</div>
+<h3 id="quantidade"></h3>
+</div>
+
+<div class="card">
+<p>⚙️ Capacidade total instalada <span class="help-icon" onclick="toggleHelp('help-capacidade')">?</span></p>
+<div id="help-capacidade" class="help-box">
+Soma da capacidade de todos os climatizadores.
+</div>
+<h3 id="capacidade_total"></h3>
+</div>
+
+<div class="card">
+<p>📊 Margem de segurança <span class="help-icon" onclick="toggleHelp('help-margem')">?</span></p>
+<div id="help-margem" class="help-box">
+Diferença entre vazão necessária e capacidade instalada.
+</div>
+<h3 id="margem"></h3>
+</div>
+
+</div>
+<p style="margin-top:20px; font-size:14px; color:#555; text-align:center;">
+⚠️ Este dimensionamento é uma estimativa inicial.  
+Para garantir máxima eficiência e o melhor desempenho do equipamento, recomendamos consultar um especialista.
+</p>
+
+<a id="btn-orcamento" class="btn-whatsapp" target="_blank">
+📲 Solicitar orçamento no WhatsApp
+</a>
+
+<a id="btn-especialista" class="btn-especialista" target="_blank">
+👨‍🔧 Falar com um especialista
+</a>
+
+<button onclick="resetar()" style="margin-top:15px;">
+Nova simulação
+</button>
+
+</section>
+
+<script>
+
+document.getElementById("calcular").addEventListener("click", calcular)
+
+function toggleHelp(id){
+const box=document.getElementById(id)
+if(box.style.display==="block"){
+box.style.display="none"
+}else{
+box.style.display="block"
+}
+}
+
+function formatar(num){
+return num.toLocaleString('pt-BR',{maximumFractionDigits:1})
+}
+
+function calcular(){
+
+const ambienteSelect=document.getElementById("ambiente")
+
+if(ambienteSelect.selectedIndex===0){
+alert("Selecione o tipo de ambiente.")
+return
+}
+
+const trocas_ar=parseInt(ambienteSelect.value)
+
+const cidade = document.getElementById("cidade").value
+
+const c=parseFloat(document.getElementById("comprimento").value)
+const l=parseFloat(document.getElementById("largura").value)
+const a=parseFloat(document.getElementById("altura").value)
+
+const areaValor=c*l
+const volumeValor=c*l*a
+const vazaoValor=volumeValor*trocas_ar
+
+const equipamentos=[
+{nome:"CP 20",capacidade:20000},
+{nome:"CP 25",capacidade:25000},
+{nome:"CP 40",capacidade:40000},
+{nome:"CP 66",capacidade:66000}
+]
+
+let recomendado=null
+let quantidade=1
+
+for(let eq of equipamentos){
+if(vazaoValor<=eq.capacidade){
+recomendado=eq
+break
+}
+}
+
+if(!recomendado){
+recomendado=equipamentos[3]
+quantidade=Math.ceil(vazaoValor/recomendado.capacidade)
+}
+
+const capacidadeTotal=recomendado.capacidade*quantidade
+const margem=((capacidadeTotal-vazaoValor)/vazaoValor)*100
+
+document.getElementById("resultado").style.display="block"
+
+setTimeout(() => {
+document.getElementById("resultado").scrollIntoView({
+behavior: "smooth"
+})
+}, 100)
+
+document.getElementById("trocas").innerText=trocas_ar+" trocas/h"
+document.getElementById("area").innerText=formatar(areaValor)+" m²"
+document.getElementById("volume").innerText=formatar(volumeValor)+" m³"
+document.getElementById("vazao").innerText=formatar(vazaoValor)+" m³/h"
+document.getElementById("equipamento").innerText=recomendado.nome
+document.getElementById("quantidade").innerText=quantidade+" unidade(s)"
+document.getElementById("capacidade_total").innerText=formatar(capacidadeTotal)+" m³/h"
+document.getElementById("margem").innerText="+"+margem.toFixed(1)+"%"
+
+const mensagem = `Olá! Fiz uma simulação na calculadora de climatização.
+
+Resultados da simulação:
+
+Cidade do projeto: ${cidade}
+
+Trocas de ar: ${trocas_ar} trocas/h
+Área do ambiente: ${formatar(areaValor)} m²
+Volume do ambiente: ${formatar(volumeValor)} m³
+Vazão necessária: ${formatar(vazaoValor)} m³/h
+
+Climatizador recomendado: ${recomendado.nome}
+Quantidade recomendada: ${quantidade} unidade(s)
+
+Capacidade total instalada: ${formatar(capacidadeTotal)} m³/h
+Margem de segurança: +${margem.toFixed(1)}%
+
+Gostaria de solicitar um orçamento.`
+
+const mensagemURL = encodeURIComponent(mensagem)
+
+document.getElementById("btn-orcamento").href =
+"https://wa.me/551637007071?text=" + mensagemURL
+
+document.getElementById("btn-especialista").href =
+"https://wa.me/551637007071?text=Olá! Usei a calculadora de climatização e gostaria de falar com um especialista."
+
+}
+
+function resetar(){
+
+document.getElementById("comprimento").value=""
+document.getElementById("largura").value=""
+document.getElementById("altura").value=""
+document.getElementById("ambiente").selectedIndex=0
+document.getElementById("cidade").selectedIndex=0
+
+document.getElementById("resultado").style.display="none"
+
+}
+
+</script>
+
+</body>
+</html>
